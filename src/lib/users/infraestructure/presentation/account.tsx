@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 
-import { Alert, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { Alert, ScrollView, Text, TextInput, TouchableOpacity, View } from 'react-native';
 
 
 import { supabase } from '@/lib/supabase';
@@ -80,6 +80,7 @@ export default function Account({ userId, email }: { userId: string; email?: str
   }
 
   return (
+    <ScrollView>
     <View style={styles.container}>
       <View>
         <Avatar
@@ -140,5 +141,6 @@ export default function Account({ userId, email }: { userId: string; email?: str
         </TouchableOpacity>
       </View>
     </View>
+    </ScrollView>
   )
 }

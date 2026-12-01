@@ -7,44 +7,42 @@ import { useColorScheme } from 'react-native';
 import { Colors } from '@/constants/theme';
 
 export default function AppTabs() {
-  // Detecta el esquema de color actual ('dark' o 'light')
-  const scheme = useColorScheme();
-  // Selecciona los colores correspondientes al tema activo
-  const colors = Colors[scheme === 'dark' ? 'dark' : 'light'];
-
+  // Detecta el esquema de color actual ('light' o 'dark')
+  const colorScheme = useColorScheme();
+  // Selecciona el objeto de colores correspondiente (con respaldo a 'light' si es null)
+  const colors = Colors[colorScheme ?? 'light'];
   return (
     <NativeTabs
       backgroundColor={colors.background}
       indicatorColor={colors.backgroundElement}
-      labelStyle={{ selected: { color: colors.text } }}>
-      
-      {/* Pestaña 1: Galería -> apunta a src/app/gallery.tsx (que renderiza GalleryView) */}
-      <NativeTabs.Trigger name="gallery">
-        <NativeTabs.Trigger.Label>Galería</NativeTabs.Trigger.Label>
+      labelStyle={{ selected: { color: colors.text } }}
+    >
+      {/* Pestaña 1: Inicio -> navega a la ruta index (src/app/index.tsx) */}
+      <NativeTabs.Trigger name="index">
+        <NativeTabs.Trigger.Label>Inicio</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon
           src={require('@/assets/images/tabIcons/home.png')}
           renderingMode="template"
         />
       </NativeTabs.Trigger>
 
-      {/* Pestaña 2: Notas -> apunta a src/app/notes.tsx (que renderiza NotesView) */}
-      <NativeTabs.Trigger name="notes">
-        <NativeTabs.Trigger.Label>Notas</NativeTabs.Trigger.Label>
+      {/* Pestaña 2: Galería -> navega a la ruta gallery (src/app/gallery.tsx -> GalleryView) */}
+      <NativeTabs.Trigger name="gallery">
+        <NativeTabs.Trigger.Label>Galería</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon
           src={require('@/assets/images/tabIcons/explore.png')}
           renderingMode="template"
         />
       </NativeTabs.Trigger>
 
-      {/* Pestaña 3: Perfil / Usuario -> apunta a src/app/account.tsx (en minúsculas) */}
-      <NativeTabs.Trigger name="account">
-        <NativeTabs.Trigger.Label>Perfil</NativeTabs.Trigger.Label>
+      {/* Pestaña 3: Notas -> navega a la ruta notes (src/app/notes.tsx -> NotesView) */}
+      <NativeTabs.Trigger name="notes">
+        <NativeTabs.Trigger.Label>Notas</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon
           src={require('@/assets/images/tabIcons/home.png')}
           renderingMode="template"
         />
       </NativeTabs.Trigger>
-
     </NativeTabs>
   );
 }

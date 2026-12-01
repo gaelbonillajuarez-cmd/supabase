@@ -1,22 +1,25 @@
+// Importa el cliente configurado de Supabase para consultar y escuchar la sesión
 import { supabase } from '@/lib/supabase'
+// Importa hooks de React para manejar estados locales y efectos del ciclo de vida
 import { useEffect, useState } from 'react'
+// Importa View para envolver la interfaz en React Native
 import { View } from 'react-native'
 
-
-import GalleryView from '@/lib/modules/gallery/presentation/GalleryView'
+// Importa el formulario de inicio de sesión / registro cuando no hay usuario autenticado
+import Account from '../infraestructure/presentation/account'
 import Auth from '../infraestructure/presentation/components/Auth'
+// Importa la barra inferior de pestañas (ajusta la ruta si está en otro lado)
 
 
- //Componente UserView
- //Propósito: Administrar el estado global de autenticación de la sesión mediante Supabase
- //y decidir qué interfaz renderizar (Autenticación o la Galería modular).
- 
+// Componente UserView: controla la sesión de Supabase y alterna entre Auth y la app autenticada
 export function UserView() {
+  // Guarda el ID del usuario activo en Supabase, o null si no ha iniciado sesión
   const [userId, setUserId] = useState<string | null>(null)
+  // Guarda el correo del usuario activo para reutilizarlo si se necesita
   const [email, setEmail] = useState<string | undefined>(undefined)
 
   useEffect(() => {
-    // 1. Obtiene la sesión activa actual al montar el componente por primera vez
+    // 1. Consulta si ya existe una sesión guardada al abrir la pantalla
     supabase.auth.getSession().then(({ data: { session } }) => {
       if (session?.user) {
         setUserId(session.user.id)
@@ -24,7 +27,7 @@ export function UserView() {
       }
     })
 
-    // 2. Escucha en tiempo real los cambios de estado (eventos de login y cierre de sesión)
+    // 2. Escucha cambios en tiempo real (login, logout o refresco de token)
     const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
       if (session?.user) {
         setUserId(session.user.id)
@@ -35,7 +38,7 @@ export function UserView() {
       }
     })
 
-    // 3. Limpia la suscripción al desmontar el componente para evitar fugas de memoria
+    // 3. Cancela la suscripción al desmontar para evitar fugas de memoria
     return () => {
       subscription.unsubscribe()
     }
@@ -43,8 +46,8 @@ export function UserView() {
 
   return (
     <View style={{ flex: 1 }}>
-      {/* Renderiza la pantalla de galeria en lugar de la de usuario cuando exista un id de usuario activo*/}
-      {userId ? <GalleryView/> : <Auth />}
+      {/* Si hay sesión activa (userId), muestra las pestañas; si no, muestra el login Auth */}
+      {userId ? <Account userId={''}/> : <Auth />}
     </View>
   )
 }
