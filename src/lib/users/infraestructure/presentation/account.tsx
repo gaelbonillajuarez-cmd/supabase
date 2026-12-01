@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 
+
 import { Alert, ScrollView, Text, TextInput, TouchableOpacity, View } from 'react-native';
 
 
@@ -80,7 +81,7 @@ export default function Account({ userId, email }: { userId: string; email?: str
   }
 
   return (
-    <ScrollView>
+<ScrollView>
     <View style={styles.container}>
       <View>
         <Avatar
